@@ -20,11 +20,15 @@ struct AboutPage {
   }
 
   build() {
-    PageScaffold({
-      title: '关于',
-      showBack: true
-    }) {
-      this.body()
+    Stack() {
+      PageScaffold({
+        title: '关于',
+        showBack: true
+      }) {
+        this.body()
+      }
     }
+    .width('100%')
+    .height('100%')
   }
 }

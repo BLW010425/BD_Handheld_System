@@ -30,11 +30,15 @@ struct ContactEditPage {
   }
 
   build() {
-    PageScaffold({
-      title: '联系人编辑',
-      showBack: true
-    }) {
-      this.body()
+    Stack() {
+      PageScaffold({
+        title: '联系人编辑',
+        showBack: true
+      }) {
+        this.body()
+      }
     }
+    .width('100%')
+    .height('100%')
   }
 }

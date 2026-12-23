@@ -77,7 +77,7 @@ export class LinkSession {
       StateCenter.setDevicePhase(DevicePhase.CONNECTING);
       StateCenter.setHint('传输已连接，状态同步尚未纳入本阶段');
     } catch (err) {
-      Logger.warn('LinkSession', `connect failed: ${JSON.stringify(err)}`);
+      Logger.warn('LinkSession', 'connect failed');
       StateCenter.setDevicePhase(DevicePhase.DISCONNECTED);
       StateCenter.setHint('设备未连接');
       this.scheduleReconnect();

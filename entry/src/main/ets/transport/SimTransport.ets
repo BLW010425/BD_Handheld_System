@@ -1,4 +1,5 @@
 import { socket } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { AppConfig } from '../config/AppConfig';
 import { ByteUtils } from '../common/ByteUtils';
 import { Logger } from '../common/Logger';
@@ -19,11 +20,11 @@ export class SimTransport implements ITransport {
       return;
     }
     await this.disconnect();
-    const cfg = AppConfig.current;
-    const tcp = socket.constructTCPSocketInstance();
+    const cfg: AppConfig = AppConfig.current;
+    const tcp: socket.TCPSocket = socket.constructTCPSocketInstance();
     this.tcp = tcp;
     tcp.on('message', (info: socket.SocketMessageInfo) => {
-      const chunk = new Uint8Array(info.message);
+      const chunk: Uint8Array = new Uint8Array(info.message);
       if (this.frameCb !== null) {
         this.frameCb(chunk);
       }
@@ -31,26 +32,28 @@ export class SimTransport implements ITransport {
     tcp.on('close', () => {
       this.markDisconnected();
     });
-    tcp.on('error', (err: Error) => {
+    tcp.on('error', (err: BusinessError) => {
       Logger.warn('SimTransport', `socket error: ${err.message}`);
       this.markDisconnected();
     });
-    await tcp.connect({
-      address: {
-        address: cfg.simulatorHost,
-        port: cfg.simulatorPort
-      },
+    const netAddr: socket.NetAddress = {
+      address: cfg.simulatorHost,
+      port: cfg.simulatorPort
+    };
+    const connectOpts: socket.TCPConnectOptions = {
+      address: netAddr,
       timeout: cfg.connectAttemptTimeoutMs
-    });
+    };
+    await tcp.connect(connectOpts);
     this.connected = true;
     Logger.info('SimTransport', `connected ${cfg.simulatorHost}:${cfg.simulatorPort}`);
     this.emitState();
   }
 
   async disconnect(): Promise<void> {
-    const tcp = this.tcp;
+    const tcp: socket.TCPSocket | null = this.tcp;
     this.tcp = null;
-    const wasConnected = this.connected;
+    const wasConnected: boolean = this.connected;
     this.connected = false;
     if (tcp !== null) {
       try {
@@ -59,7 +62,7 @@ export class SimTransport implements ITransport {
         tcp.off('error');
         await tcp.close();
       } catch (err) {
-        Logger.warn('SimTransport', `close ignored: ${JSON.stringify(err)}`);
+        Logger.warn('SimTransport', 'close ignored');
       }
     }
     if (wasConnected) {
@@ -71,7 +74,10 @@ export class SimTransport implements ITransport {
     if (!this.connected || this.tcp === null) {
       throw new Error('SimTransport 未连接');
     }
-    await this.tcp.send({ data: ByteUtils.toArrayBuffer(data) });
+    const sendOpts: socket.TCPSendOptions = {
+      data: ByteUtils.toArrayBuffer(data)
+    };
+    await this.tcp.send(sendOpts);
   }
 
   onFrame(cb: FrameListener): void {

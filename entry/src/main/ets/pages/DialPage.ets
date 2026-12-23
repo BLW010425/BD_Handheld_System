@@ -38,7 +38,7 @@ struct DialPage {
         .width('80%')
         .margin({ top: 16 })
         .onClick(() => {
-          const hint = CallService.validateNumber(this.numberText);
+          const hint: string = CallService.validateNumber(this.numberText);
           if (hint.length > 0) {
             StateCenter.setHint(hint);
             return;
@@ -63,11 +63,15 @@ struct DialPage {
   }
 
   build() {
-    PageScaffold({
-      title: '拨号',
-      showBack: true
-    }) {
-      this.body()
+    Stack() {
+      PageScaffold({
+        title: '拨号',
+        showBack: true
+      }) {
+        this.body()
+      }
     }
+    .width('100%')
+    .height('100%')
   }
 }

@@ -28,11 +28,15 @@ struct DevicePage {
   }
 
   build() {
-    PageScaffold({
-      title: '设备控制',
-      showBack: true
-    }) {
-      this.body()
+    Stack() {
+      PageScaffold({
+        title: '设备控制',
+        showBack: true
+      }) {
+        this.body()
+      }
     }
+    .width('100%')
+    .height('100%')
   }
 }

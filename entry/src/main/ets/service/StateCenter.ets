@@ -77,7 +77,7 @@ export class StateCenter {
   }
 
   private static publish(): void {
-    const snap = StateCenter.snapshot();
+    const snap: GlobalUiState = StateCenter.snapshot();
     Logger.info('StateCenter',
       `phase=${snap.devicePhase} sat=${snap.satState} call=${snap.callState} unread=${snap.unreadCount}`);
     for (let i = 0; i < StateCenter.listeners.length; i++) {

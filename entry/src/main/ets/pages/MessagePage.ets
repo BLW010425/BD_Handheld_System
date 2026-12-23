@@ -30,11 +30,15 @@ struct MessagePage {
   }
 
   build() {
-    PageScaffold({
-      title: '短报文',
-      showBack: true
-    }) {
-      this.body()
+    Stack() {
+      PageScaffold({
+        title: '短报文',
+        showBack: true
+      }) {
+        this.body()
+      }
     }
+    .width('100%')
+    .height('100%')
   }
 }

@@ -33,11 +33,15 @@ struct SettingsPage {
   }
 
   build() {
-    PageScaffold({
-      title: '设置',
-      showBack: true
-    }) {
-      this.body()
+    Stack() {
+      PageScaffold({
+        title: '设置',
+        showBack: true
+      }) {
+        this.body()
+      }
     }
+    .width('100%')
+    .height('100%')
   }
 }

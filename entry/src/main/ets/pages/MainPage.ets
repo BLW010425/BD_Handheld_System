@@ -60,11 +60,15 @@ struct MainPage {
   }
 
   build() {
-    PageScaffold({
-      title: '主界面',
-      showBack: false
-    }) {
-      this.body()
+    Stack() {
+      PageScaffold({
+        title: '主界面',
+        showBack: false
+      }) {
+        this.body()
+      }
     }
+    .width('100%')
+    .height('100%')
   }
 }

@@ -23,7 +23,7 @@ export class UsbCdcTransport implements ITransport {
   private stateCb: StateListener | null = null;
 
   async connect(): Promise<void> {
-    const cfg = AppConfig.current;
+    const cfg: AppConfig = AppConfig.current;
     Logger.warn('UsbCdcTransport',
       `骨架未接入 USB。待调用 usbManager.getDevices，匹配 vid=${cfg.usbVid} pid=${cfg.usbPid} cdcPort=${cfg.cdcPort}`);
     // 系统 API 落点：

@@ -29,7 +29,7 @@ struct MessageDetailPage {
       Button('发送')
         .width('80%')
         .onClick(() => {
-          const hint = SmsService.validate(this.numberText, this.bodyText);
+          const hint: string = SmsService.validate(this.numberText, this.bodyText);
           if (hint.length > 0) {
             StateCenter.setHint(hint);
             return;
@@ -41,11 +41,15 @@ struct MessageDetailPage {
   }
 
   build() {
-    PageScaffold({
-      title: '短报文详情',
-      showBack: true
-    }) {
-      this.body()
+    Stack() {
+      PageScaffold({
+        title: '短报文详情',
+        showBack: true
+      }) {
+        this.body()
+      }
     }
+    .width('100%')
+    .height('100%')
   }
 }

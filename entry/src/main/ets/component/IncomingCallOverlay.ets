@@ -10,22 +10,26 @@ export struct IncomingCallOverlay {
   @Prop peer: string = '';
 
   build() {
-    if (this.callState === CallState.INCOMING) {
-      Column() {
-        Text('来电')
-          .fontSize(22)
-          .fontWeight(FontWeight.Bold)
-        Text(this.peer.length > 0 ? this.peer : '号码未知')
-          .fontSize(18)
-          .margin({ top: 12 })
-        Text('阶段 2 仅保留浮层骨架，接听与拒接尚未接通')
-          .fontSize(14)
-          .margin({ top: 12 })
+    Column() {
+      if (this.callState === CallState.INCOMING) {
+        Column() {
+          Text('来电')
+            .fontSize(22)
+            .fontWeight(FontWeight.Bold)
+          Text(this.peer.length > 0 ? this.peer : '号码未知')
+            .fontSize(18)
+            .margin({ top: 12 })
+          Text('阶段 2 仅保留浮层骨架，接听与拒接尚未接通')
+            .fontSize(14)
+            .margin({ top: 12 })
+        }
+        .width('100%')
+        .height('100%')
+        .justifyContent(FlexAlign.Center)
+        .backgroundColor('#CC000000')
       }
-      .width('100%')
-      .height('100%')
-      .justifyContent(FlexAlign.Center)
-      .backgroundColor('#CC000000')
     }
+    .width('100%')
+    .height('100%')
   }
 }

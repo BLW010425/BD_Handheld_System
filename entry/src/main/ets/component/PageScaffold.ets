@@ -17,6 +17,8 @@ export struct PageScaffold {
 
   @Builder
   emptyContent() {
+    Column() {
+    }
   }
   @State ui: GlobalUiState = new GlobalUiState();
   private listener: StateListener | null = null;
