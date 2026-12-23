@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>HarmonysHapSimulator.Cli</RootNamespace>
+    <AssemblyName>HarmonysHapSimulator.Cli</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HarmonysHapSimulator.Core\HarmonysHapSimulator.Core.csproj" />
+    <ProjectReference Include="..\HarmonysHapSimulator.Protocol\HarmonysHapSimulator.Protocol.csproj" />
+  </ItemGroup>
+</Project>
