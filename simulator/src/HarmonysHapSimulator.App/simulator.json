@@ -1,0 +1,23 @@
+{
+  "listenAddress": "0.0.0.0",
+  "listenPort": 19001,
+  "model": "SIM-CORE",
+  "firmwareVersion": "sim-1.0.0",
+  "satelliteDelayEnabled": true,
+  "satelliteDelayMinMs": 100,
+  "satelliteDelayMaxMs": 1500,
+  "autoRegisterOnConnect": true,
+  "registerDurationMs": 3000,
+  "satRegisterTimeoutMs": 120000,
+  "signalReportPeriodMs": 5000,
+  "defaultSignalRaw": 20,
+  "heartbeatIntervalMs": 800,
+  "heartbeatMissLimit": 3,
+  "dialingToRingMs": 1500,
+  "ringToActiveMs": 2500,
+  "incomingTimeoutMs": 45000,
+  "callEndingMs": 400,
+  "smsReportDelayMs": 2000,
+  "smsMaxBytes": 140,
+  "smsCacheMax": 20
+}

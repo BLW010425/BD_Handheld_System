@@ -10,3 +10,10 @@
 /.clang-tidy
 **/.test
 /.appanalyzer
+
+# C# protocol simulator
+simulator/**/bin/
+simulator/**/obj/
+simulator/**/.vs/
+*.user
+*.suo

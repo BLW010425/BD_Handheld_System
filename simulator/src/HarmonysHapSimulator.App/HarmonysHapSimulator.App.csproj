@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RootNamespace>HarmonysHapSimulator.App</RootNamespace>
+    <AssemblyName>HarmonysHapSimulator</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HarmonysHapSimulator.Core\HarmonysHapSimulator.Core.csproj" />
+    <ProjectReference Include="..\HarmonysHapSimulator.Protocol\HarmonysHapSimulator.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="simulator.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
