@@ -1,5 +1,13 @@
 {
   "src": [
-    "pages/Index"
+    "pages/MainPage",
+    "pages/DialPage",
+    "pages/ContactPage",
+    "pages/ContactEditPage",
+    "pages/MessagePage",
+    "pages/MessageDetailPage",
+    "pages/DevicePage",
+    "pages/SettingsPage",
+    "pages/AboutPage"
   ]
 }
