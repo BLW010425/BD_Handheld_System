@@ -34,43 +34,56 @@ struct DialPage {
   body() {
     Column() {
       Text(this.numberText.length > 0 ? this.numberText : '请输入号码')
-        .fontSize(28)
+        .fontSize(32)
         .fontColor(this.numberText.length > 0 ? UiTokens.text : UiTokens.muted)
         .width('100%')
         .textAlign(TextAlign.Center)
-        .padding({ top: 8, bottom: 12 })
+        .padding({ top: 12, bottom: 20 })
       this.keyRow('1', '2', '3')
       this.keyRow('4', '5', '6')
       this.keyRow('7', '8', '9')
       this.keyRow('+', '0', '删除')
-      Button('呼叫')
-        .width('100%')
-        .height(UiTokens.actionHeight)
-        .fontSize(18)
-        .margin({ top: 16 })
-        .backgroundColor(this.canCall() ? UiTokens.ok : UiTokens.panelAlt)
-        .fontColor(UiTokens.accentText)
-        .opacity(this.canCall() ? 1 : 0.55)
-        .onClick(() => {
-          this.onCall();
-        })
+      Column() {
+        Text('呼叫')
+          .fontSize(16)
+          .fontColor(UiTokens.accentText)
+      }
+      .width(72)
+      .height(72)
+      .borderRadius(36)
+      .backgroundColor(this.canCall() ? UiTokens.ok : UiTokens.panelAlt)
+      .justifyContent(FlexAlign.Center)
+      .opacity(this.canCall() ? 1 : 0.55)
+      .margin({ top: 20 })
+      .onClick(() => {
+        this.onCall();
+      })
       Text(this.callHint())
         .fontSize(13)
         .fontColor(UiTokens.muted)
         .width('100%')
-        .margin({ top: 8 })
-      Text('最近通话')
-        .fontSize(16)
-        .fontColor(UiTokens.text)
-        .width('100%')
-        .margin({ top: 20 })
-      Text('暂无记录。完整通话列表留给后续阶段。')
-        .fontSize(14)
-        .fontColor(UiTokens.muted)
-        .width('100%')
-        .margin({ top: 6 })
+        .textAlign(TextAlign.Center)
+        .margin({ top: 12 })
+      Column() {
+        Text('最近通话')
+          .fontSize(15)
+          .fontColor(UiTokens.text)
+          .width('100%')
+        Text('暂无记录。完整通话列表留给后续阶段。')
+          .fontSize(13)
+          .fontColor(UiTokens.muted)
+          .width('100%')
+          .margin({ top: 6 })
+      }
+      .width('100%')
+      .padding(14)
+      .margin({ top: 24 })
+      .backgroundColor(UiTokens.panel)
+      .borderRadius(UiTokens.radius)
+      .alignItems(HorizontalAlign.Start)
     }
     .width('100%')
+    .alignItems(HorizontalAlign.Center)
   }
 
   @Builder
@@ -81,21 +94,25 @@ struct DialPage {
       this.dialKey(c)
     }
     .width('100%')
-    .margin({ bottom: 8 })
+    .justifyContent(FlexAlign.SpaceEvenly)
+    .margin({ bottom: 12 })
   }
 
   @Builder
   dialKey(label: string) {
-    Button(label)
-      .layoutWeight(1)
-      .height(UiTokens.keyHeight)
-      .fontSize(20)
-      .backgroundColor(UiTokens.key)
-      .fontColor(UiTokens.text)
-      .margin({ left: 4, right: 4 })
-      .onClick(() => {
-        this.onKey(label);
-      })
+    Column() {
+      Text(label)
+        .fontSize(label === '删除' ? 16 : 24)
+        .fontColor(UiTokens.text)
+    }
+    .width(UiTokens.keySize)
+    .height(UiTokens.keySize)
+    .borderRadius(34)
+    .backgroundColor(UiTokens.key)
+    .justifyContent(FlexAlign.Center)
+    .onClick(() => {
+      this.onKey(label);
+    })
   }
 
   private onKey(label: string): void {

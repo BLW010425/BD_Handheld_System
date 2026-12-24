@@ -11,45 +11,61 @@ struct ContactEditPage {
   @Builder
   body() {
     Column() {
-      Text('姓名')
-        .fontSize(14)
-        .fontColor(UiTokens.muted)
+      Column() {
+        Row() {
+          Text('姓名')
+            .fontSize(16)
+            .fontColor(UiTokens.text)
+            .width(56)
+          TextInput({ placeholder: '请输入姓名', text: this.nameText })
+            .layoutWeight(1)
+            .height(48)
+            .fontSize(16)
+            .fontColor(UiTokens.text)
+            .backgroundColor(UiTokens.panel)
+            .onChange((value: string) => {
+              this.nameText = value;
+            })
+        }
         .width('100%')
-      TextInput({ placeholder: '请输入姓名', text: this.nameText })
+        .padding({ left: 14, right: 8 })
+        Column()
+          .width('100%')
+          .height(1)
+          .backgroundColor(UiTokens.line)
+        Row() {
+          Text('号码')
+            .fontSize(16)
+            .fontColor(UiTokens.text)
+            .width(56)
+          TextInput({ placeholder: '请输入号码', text: this.numberText })
+            .layoutWeight(1)
+            .height(48)
+            .fontSize(16)
+            .fontColor(UiTokens.text)
+            .backgroundColor(UiTokens.panel)
+            .onChange((value: string) => {
+              this.numberText = value;
+            })
+        }
         .width('100%')
-        .height(44)
-        .fontSize(16)
-        .fontColor(UiTokens.text)
-        .backgroundColor(UiTokens.panel)
-        .margin({ top: 6, bottom: 16 })
-        .onChange((value: string) => {
-          this.nameText = value;
-        })
-      Text('号码')
-        .fontSize(14)
-        .fontColor(UiTokens.muted)
-        .width('100%')
-      TextInput({ placeholder: '请输入号码', text: this.numberText })
-        .width('100%')
-        .height(44)
-        .fontSize(16)
-        .fontColor(UiTokens.text)
-        .backgroundColor(UiTokens.panel)
-        .margin({ top: 6, bottom: 8 })
-        .onChange((value: string) => {
-          this.numberText = value;
-        })
+        .padding({ left: 14, right: 8 })
+      }
+      .width('100%')
+      .backgroundColor(UiTokens.panel)
+      .borderRadius(UiTokens.radius)
       Text(this.formHint())
         .fontSize(13)
         .fontColor(UiTokens.muted)
         .width('100%')
-        .margin({ bottom: 16 })
+        .margin({ top: 10, bottom: 20 })
       Button('保存')
         .width('100%')
         .height(UiTokens.actionHeight)
         .fontSize(16)
         .backgroundColor(UiTokens.accent)
         .fontColor(UiTokens.accentText)
+        .borderRadius(UiTokens.radius)
         .onClick(() => {
           StateCenter.setHint('阶段 2 骨架：联系人写入尚未接通完整仓库');
         })
@@ -71,7 +87,7 @@ struct ContactEditPage {
   build() {
     Stack() {
       PageScaffold({
-        title: '联系人编辑',
+        title: '新建联系人',
         showBack: true
       }) {
         this.body()

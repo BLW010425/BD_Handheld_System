@@ -16,31 +16,34 @@ struct ContactPage {
   @Builder
   body() {
     Column() {
-      Button('新增联系人')
-        .width('100%')
-        .height(UiTokens.actionHeight)
-        .fontSize(16)
-        .backgroundColor(UiTokens.accent)
-        .fontColor(UiTokens.accentText)
-        .margin({ bottom: 16 })
-        .onClick(() => {
-          router.pushUrl({ url: 'pages/ContactEditPage' });
-        })
+      Row() {
+        Text('全部联系人')
+          .fontSize(13)
+          .fontColor(UiTokens.muted)
+          .layoutWeight(1)
+        Text('新增')
+          .fontSize(16)
+          .fontColor(UiTokens.accent)
+          .onClick(() => {
+            router.pushUrl({ url: 'pages/ContactEditPage' });
+          })
+      }
+      .width('100%')
+      .margin({ bottom: 12 })
       if (this.items.length === 0) {
         Column() {
           Text('暂无联系人')
-            .fontSize(18)
+            .fontSize(17)
             .fontColor(UiTokens.text)
-          Text('新增后可在此查看。完整本地库留给后续阶段。设备离线时仍可维护联系人。')
-            .fontSize(14)
+          Text('点新增后可在此查看。设备离线时仍可维护联系人。')
+            .fontSize(13)
             .fontColor(UiTokens.muted)
             .margin({ top: 8 })
+            .textAlign(TextAlign.Center)
         }
         .width('100%')
-        .padding(16)
-        .backgroundColor(UiTokens.panel)
-        .borderRadius(UiTokens.radius)
-        .alignItems(HorizontalAlign.Start)
+        .padding({ top: 48, bottom: 48, left: 16, right: 16 })
+        .alignItems(HorizontalAlign.Center)
       }
     }
     .width('100%')

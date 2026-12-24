@@ -16,31 +16,34 @@ struct MessagePage {
   @Builder
   body() {
     Column() {
-      Button('编辑并发送')
-        .width('100%')
-        .height(UiTokens.actionHeight)
-        .fontSize(16)
-        .backgroundColor(UiTokens.accent)
-        .fontColor(UiTokens.accentText)
-        .margin({ bottom: 16 })
-        .onClick(() => {
-          router.pushUrl({ url: 'pages/MessageDetailPage' });
-        })
+      Row() {
+        Text('会话')
+          .fontSize(13)
+          .fontColor(UiTokens.muted)
+          .layoutWeight(1)
+        Text('新建')
+          .fontSize(16)
+          .fontColor(UiTokens.accent)
+          .onClick(() => {
+            router.pushUrl({ url: 'pages/MessageDetailPage' });
+          })
+      }
+      .width('100%')
+      .margin({ bottom: 12 })
       if (this.items.length === 0) {
         Column() {
-          Text('暂无短报文会话')
-            .fontSize(18)
+          Text('暂无短报文')
+            .fontSize(17)
             .fontColor(UiTokens.text)
-          Text('列表按号码分组的完整展示留给后续阶段。可先进入编辑页查看发送区。')
-            .fontSize(14)
+          Text('点新建，进入编辑页发送。')
+            .fontSize(13)
             .fontColor(UiTokens.muted)
             .margin({ top: 8 })
+            .textAlign(TextAlign.Center)
         }
         .width('100%')
-        .padding(16)
-        .backgroundColor(UiTokens.panel)
-        .borderRadius(UiTokens.radius)
-        .alignItems(HorizontalAlign.Start)
+        .padding({ top: 48, bottom: 48, left: 16, right: 16 })
+        .alignItems(HorizontalAlign.Center)
       }
     }
     .width('100%')

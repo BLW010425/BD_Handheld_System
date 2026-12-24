@@ -1,7 +1,8 @@
+import { router } from '@kit.ArkUI';
 import { CallState, DevicePhase, SatState } from '../model/Enums';
 import { UiTokens } from './UiTokens';
 
-/** 系统状态栏：固定四项，单行紧凑展示。 */
+/** 系统状态栏：固定四项。桌面模式在右侧放设置、关于入口。 */
 @Component
 export struct StatusBar {
   @Prop devicePhase: string = DevicePhase.DISCONNECTED;
@@ -9,17 +10,31 @@ export struct StatusBar {
   @Prop signalRaw: number = 0xFF;
   @Prop callState: string = CallState.IDLE;
   @Prop deviceOnline: boolean = false;
+  @Prop showSystemEntries: boolean = false;
 
   build() {
     Row() {
-      this.item('设备', this.deviceText(), this.deviceColor())
-      this.item('卫星', this.satText(), this.satColor())
-      this.item('信号', this.signalText(), UiTokens.text)
-      this.item('通话', this.callText(), this.callColor())
+      Row() {
+        this.item('设备', this.deviceText(), this.deviceColor())
+        this.item('卫星', this.satText(), this.satColor())
+        this.item('信号', this.signalText(), UiTokens.text)
+        this.item('通话', this.callText(), this.callColor())
+      }
+      .layoutWeight(1)
+      .height('100%')
+      .onClick(() => {
+        if (this.showSystemEntries) {
+          router.pushUrl({ url: 'pages/SettingsPage' });
+        }
+      })
+      if (this.showSystemEntries) {
+        this.systemIcon('设', 'pages/SettingsPage')
+        this.systemIcon('i', 'pages/AboutPage')
+      }
     }
     .width('100%')
-    .height(36)
-    .padding({ left: 10, right: 10 })
+    .height(40)
+    .padding({ left: 8, right: 8 })
     .backgroundColor(UiTokens.statusBar)
   }
 
@@ -32,12 +47,30 @@ export struct StatusBar {
       Text(value)
         .fontSize(12)
         .fontColor(valueColor)
-        .margin({ left: 4 })
+        .margin({ left: 3 })
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
     }
     .layoutWeight(1)
     .justifyContent(FlexAlign.Center)
+  }
+
+  @Builder
+  systemIcon(mark: string, url: string) {
+    Column() {
+      Text(mark)
+        .fontSize(12)
+        .fontColor(UiTokens.text)
+    }
+    .width(28)
+    .height(28)
+    .borderRadius(8)
+    .backgroundColor(UiTokens.panelAlt)
+    .justifyContent(FlexAlign.Center)
+    .margin({ left: 6 })
+    .onClick(() => {
+      router.pushUrl({ url: url });
+    })
   }
 
   private deviceText(): string {

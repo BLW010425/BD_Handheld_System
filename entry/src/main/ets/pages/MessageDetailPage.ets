@@ -35,50 +35,56 @@ struct MessageDetailPage {
   @Builder
   body() {
     Column() {
-      Text('对端号码')
-        .fontSize(14)
-        .fontColor(UiTokens.muted)
-        .width('100%')
-      TextInput({ placeholder: '请输入对端号码', text: this.numberText })
-        .width('100%')
-        .height(44)
-        .fontSize(16)
-        .fontColor(UiTokens.text)
-        .backgroundColor(UiTokens.panel)
-        .margin({ top: 6, bottom: 16 })
-        .onChange((value: string) => {
-          this.numberText = value;
-        })
-      Text('短报文内容')
-        .fontSize(14)
-        .fontColor(UiTokens.muted)
-        .width('100%')
+      Row() {
+        Text('收件人')
+          .fontSize(16)
+          .fontColor(UiTokens.text)
+          .width(64)
+        TextInput({ placeholder: '请输入对端号码', text: this.numberText })
+          .layoutWeight(1)
+          .height(48)
+          .fontSize(16)
+          .fontColor(UiTokens.text)
+          .backgroundColor(UiTokens.panel)
+          .onChange((value: string) => {
+            this.numberText = value;
+          })
+      }
+      .width('100%')
+      .padding({ left: 14, right: 8 })
+      .backgroundColor(UiTokens.panel)
+      .borderRadius(UiTokens.radius)
       TextArea({ placeholder: '请输入短报文内容', text: this.bodyText })
         .width('100%')
-        .height(140)
+        .height(160)
         .fontSize(16)
         .fontColor(UiTokens.text)
         .backgroundColor(UiTokens.panel)
-        .margin({ top: 6, bottom: 8 })
+        .borderRadius(UiTokens.radius)
+        .margin({ top: 12 })
         .onChange((value: string) => {
           this.bodyText = value;
         })
-      Text(`已用 ${ByteUtils.utf8ByteLength(this.bodyText)} / ${AppConfig.current.smsMaxBytes} 字节`)
-        .fontSize(14)
-        .fontColor(this.overLimit() ? UiTokens.danger : UiTokens.muted)
-        .width('100%')
-        .margin({ bottom: 8 })
+      Row() {
+        Text(`已用 ${ByteUtils.utf8ByteLength(this.bodyText)} / ${AppConfig.current.smsMaxBytes} 字节`)
+          .fontSize(13)
+          .fontColor(this.overLimit() ? UiTokens.danger : UiTokens.muted)
+          .layoutWeight(1)
+      }
+      .width('100%')
+      .margin({ top: 8 })
       Text(this.sendHint())
         .fontSize(13)
         .fontColor(UiTokens.muted)
         .width('100%')
-        .margin({ bottom: 16 })
+        .margin({ top: 8, bottom: 16 })
       Button('发送')
         .width('100%')
         .height(UiTokens.actionHeight)
         .fontSize(16)
         .backgroundColor(this.canSend() ? UiTokens.accent : UiTokens.panelAlt)
         .fontColor(UiTokens.accentText)
+        .borderRadius(UiTokens.radius)
         .opacity(this.canSend() ? 1 : 0.55)
         .onClick(() => {
           this.onSend();
@@ -156,7 +162,7 @@ struct MessageDetailPage {
   build() {
     Stack() {
       PageScaffold({
-        title: '短报文详情',
+        title: '新短报文',
         showBack: true
       }) {
         this.body()

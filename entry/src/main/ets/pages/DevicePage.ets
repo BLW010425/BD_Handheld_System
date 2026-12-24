@@ -27,17 +27,25 @@ struct DevicePage {
   @Builder
   body() {
     Column() {
-      this.section('设备信息', '型号、版本将在状态同步后按查询结果渲染。当前为骨架。')
-      this.section('开关与参数', '按设备返回的编号列表显示。无显示名时显示编号。当前没有可操作项。')
-      this.section('故障', '无故障')
-      Button('刷新设备状态')
+      Text('设备')
+        .fontSize(13)
+        .fontColor(UiTokens.muted)
         .width('100%')
-        .height(UiTokens.actionHeight)
-        .fontSize(16)
-        .margin({ top: 8 })
-        .backgroundColor(this.deviceOnline ? UiTokens.accent : UiTokens.panelAlt)
-        .fontColor(UiTokens.accentText)
-        .opacity(this.deviceOnline ? 1 : 0.55)
+        .margin({ bottom: 8 })
+      Column() {
+        this.infoRow('型号与版本', '同步后显示')
+        this.line()
+        this.infoRow('连接', this.deviceOnline ? '在线' : '未连接')
+        this.line()
+        Row() {
+          Text('刷新状态')
+            .fontSize(16)
+            .fontColor(this.deviceOnline ? UiTokens.accent : UiTokens.muted)
+            .layoutWeight(1)
+        }
+        .width('100%')
+        .height(48)
+        .padding({ left: 14, right: 14 })
         .onClick(() => {
           if (!DeviceService.isOnline()) {
             StateCenter.setHint('设备未连接，请等待重新连接');
@@ -45,35 +53,56 @@ struct DevicePage {
           }
           StateCenter.setHint('阶段 2 骨架：设备状态同步尚未纳入本阶段');
         })
+      }
+      .width('100%')
+      .backgroundColor(UiTokens.panel)
+      .borderRadius(UiTokens.radius)
+      Text('控制')
+        .fontSize(13)
+        .fontColor(UiTokens.muted)
+        .width('100%')
+        .margin({ top: 20, bottom: 8 })
+      Column() {
+        this.infoRow('开关与参数', '按设备返回的编号显示')
+        this.line()
+        this.infoRow('故障', '无故障')
+      }
+      .width('100%')
+      .backgroundColor(UiTokens.panel)
+      .borderRadius(UiTokens.radius)
       Text(this.deviceOnline ? '刷新会读取设备状态。完整同步留给后续阶段。' : '设备未连接，请等待重新连接')
         .fontSize(13)
         .fontColor(UiTokens.muted)
         .width('100%')
-        .margin({ top: 8 })
+        .margin({ top: 12 })
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
   }
 
   @Builder
-  section(title: string, detail: string) {
-    Column() {
-      Text(title)
+  infoRow(label: string, value: string) {
+    Row() {
+      Text(label)
         .fontSize(16)
         .fontColor(UiTokens.text)
-        .width('100%')
-      Text(detail)
-        .fontSize(14)
+        .layoutWeight(1)
+      Text(value)
+        .fontSize(15)
         .fontColor(UiTokens.muted)
-        .width('100%')
-        .margin({ top: 6 })
     }
     .width('100%')
-    .padding(14)
-    .margin({ bottom: 12 })
-    .backgroundColor(UiTokens.panel)
-    .borderRadius(UiTokens.radius)
-    .alignItems(HorizontalAlign.Start)
+    .height(48)
+    .padding({ left: 14, right: 14 })
+  }
+
+  @Builder
+  line() {
+    Column()
+      .width('100%')
+      .height(1)
+      .backgroundColor(UiTokens.line)
+      .margin({ left: 14 })
   }
 
   build() {

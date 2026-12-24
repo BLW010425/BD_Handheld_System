@@ -8,7 +8,7 @@ import { StatusBar } from './StatusBar';
 import { UiTokens } from './UiTokens';
 
 /**
- * 页面公共骨架：系统状态栏 + 应用标题/返回 + 来电浮层。
+ * 页面公共骨架：系统状态栏 + 应用导航栏 + 来电浮层。
  * 主界面用 desktop 模式，不显示应用标题栏。
  * 本组件与 pages 一样，禁止 import transport。
  */
@@ -49,29 +49,38 @@ export struct PageScaffold {
           satState: this.ui.satState,
           signalRaw: this.ui.signalRaw,
           callState: this.ui.callState,
-          deviceOnline: this.ui.deviceOnline
+          deviceOnline: this.ui.deviceOnline,
+          showSystemEntries: this.desktop
         })
         if (!this.desktop) {
           Row() {
             if (this.showBack) {
-              Button('返回')
-                .height(40)
+              Text('返回')
                 .fontSize(16)
-                .backgroundColor(UiTokens.panelAlt)
-                .fontColor(UiTokens.text)
+                .fontColor(UiTokens.accent)
+                .width(56)
                 .onClick(() => {
                   router.back();
                 })
+            } else {
+              Text('')
+                .width(56)
             }
             Text(this.title)
-              .fontSize(20)
-              .fontWeight(FontWeight.Bold)
+              .fontSize(17)
+              .fontWeight(FontWeight.Medium)
               .fontColor(UiTokens.text)
-              .margin({ left: this.showBack ? 12 : 0 })
+              .layoutWeight(1)
+              .textAlign(TextAlign.Center)
+              .maxLines(1)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
+            Text('')
+              .width(56)
           }
           .width('100%')
-          .padding({ left: 12, right: 12, top: 10, bottom: 10 })
-          .backgroundColor(UiTokens.bg)
+          .height(UiTokens.navHeight)
+          .padding({ left: 8, right: 8 })
+          .backgroundColor(UiTokens.navBar)
         }
         ErrorBanner({ message: this.ui.lastHint })
         if (this.desktop) {
@@ -91,12 +100,12 @@ export struct PageScaffold {
           .layoutWeight(1)
           .width('100%')
           .scrollBar(BarState.Auto)
-          .padding({ left: 12, right: 12, bottom: 12 })
+          .padding({ left: UiTokens.pagePad, right: UiTokens.pagePad, top: 12, bottom: 20 })
         }
       }
       .width('100%')
       .height('100%')
-      .backgroundColor(UiTokens.bg)
+      .backgroundColor(this.desktop ? UiTokens.desktopTop : UiTokens.bg)
       if (this.ui.callState === CallState.INCOMING) {
         IncomingCallOverlay({
           callState: this.ui.callState,
