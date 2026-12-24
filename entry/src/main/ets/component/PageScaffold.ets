@@ -5,6 +5,7 @@ import { StateCenter, StateListener } from '../service/StateCenter';
 import { ErrorBanner } from './ErrorBanner';
 import { IncomingCallOverlay } from './IncomingCallOverlay';
 import { StatusBar } from './StatusBar';
+import { UiTokens } from './UiTokens';
 
 /**
  * 页面公共骨架：状态区 + 返回 + 来电浮层占位。
@@ -51,6 +52,10 @@ export struct PageScaffold {
         Row() {
           if (this.showBack) {
             Button('返回')
+              .height(40)
+              .fontSize(16)
+              .backgroundColor(UiTokens.panelAlt)
+              .fontColor(UiTokens.text)
               .onClick(() => {
                 router.back();
               })
@@ -58,24 +63,33 @@ export struct PageScaffold {
           Text(this.title)
             .fontSize(20)
             .fontWeight(FontWeight.Bold)
-            .margin({ left: 12 })
+            .fontColor(UiTokens.text)
+            .margin({ left: this.showBack ? 12 : 0 })
         }
         .width('100%')
-        .padding(12)
+        .padding({ left: 12, right: 12, top: 10, bottom: 10 })
+        .backgroundColor(UiTokens.bg)
         ErrorBanner({ message: this.ui.lastHint })
-        Column() {
-          this.content();
+        Scroll() {
+          Column() {
+            this.content();
+          }
+          .width('100%')
+          .alignItems(HorizontalAlign.Start)
         }
         .layoutWeight(1)
         .width('100%')
+        .scrollBar(BarState.Auto)
         .padding({ left: 12, right: 12, bottom: 12 })
       }
       .width('100%')
       .height('100%')
+      .backgroundColor(UiTokens.bg)
       if (this.ui.callState === CallState.INCOMING) {
         IncomingCallOverlay({
           callState: this.ui.callState,
-          peer: this.ui.callPeer
+          peer: this.ui.callPeer,
+          devicePhase: this.ui.devicePhase
         })
       }
     }

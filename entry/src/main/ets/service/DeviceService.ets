@@ -10,7 +10,13 @@ import { StateCenter } from './StateCenter';
  */
 export class DeviceService {
   static async retryConnect(): Promise<void> {
-    await LinkSession.shared().start();
+    const session: LinkSession = LinkSession.shared();
+    if (session.isLinkUp()) {
+      StateCenter.setHint('传输已连接，状态同步尚未纳入本阶段');
+      return;
+    }
+    StateCenter.setHint('正在重新连接');
+    await session.reconnectWithConfig();
   }
 
   static isOnline(): boolean {

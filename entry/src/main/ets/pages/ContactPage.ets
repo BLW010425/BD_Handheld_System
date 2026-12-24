@@ -1,5 +1,6 @@
 import { router } from '@kit.ArkUI';
 import { PageScaffold } from '../component/PageScaffold';
+import { UiTokens } from '../component/UiTokens';
 import { Contact } from '../model/Contact';
 import { ContactRepository } from '../repository/ContactRepository';
 
@@ -16,29 +17,34 @@ struct ContactPage {
   body() {
     Column() {
       Button('新增联系人')
-        .width('80%')
-        .margin({ bottom: 12 })
+        .width('100%')
+        .height(UiTokens.actionHeight)
+        .fontSize(16)
+        .backgroundColor(UiTokens.accent)
+        .fontColor(UiTokens.accentText)
+        .margin({ bottom: 16 })
         .onClick(() => {
           router.pushUrl({ url: 'pages/ContactEditPage' });
         })
       if (this.items.length === 0) {
-        Text('暂无联系人。本地库骨架，完整持久化不在本阶段。')
-          .fontSize(14)
+        Column() {
+          Text('暂无联系人')
+            .fontSize(18)
+            .fontColor(UiTokens.text)
+          Text('新增后可在此查看。完整本地库留给后续阶段。设备离线时仍可维护联系人。')
+            .fontSize(14)
+            .fontColor(UiTokens.muted)
+            .margin({ top: 8 })
+        }
+        .width('100%')
+        .padding(16)
+        .backgroundColor(UiTokens.panel)
+        .borderRadius(UiTokens.radius)
+        .alignItems(HorizontalAlign.Start)
       }
-      Button('打开短报文页')
-        .width('80%')
-        .margin({ top: 12 })
-        .onClick(() => {
-          router.pushUrl({ url: 'pages/MessagePage' });
-        })
-      Button('打开拨号页')
-        .width('80%')
-        .margin({ top: 12 })
-        .onClick(() => {
-          router.pushUrl({ url: 'pages/DialPage' });
-        })
     }
     .width('100%')
+    .alignItems(HorizontalAlign.Start)
   }
 
   build() {
