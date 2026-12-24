@@ -29,7 +29,8 @@ export struct IncomingCallOverlay {
         .backgroundColor('#CC000000')
       }
     }
-    .width('100%')
-    .height('100%')
+    .width(this.callState === CallState.INCOMING ? '100%' : 0)
+    .height(this.callState === CallState.INCOMING ? '100%' : 0)
+    .hitTestBehavior(this.callState === CallState.INCOMING ? HitTestMode.Default : HitTestMode.None)
   }
 }

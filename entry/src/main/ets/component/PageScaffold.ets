@@ -1,4 +1,5 @@
 import { router } from '@kit.ArkUI';
+import { CallState } from '../model/Enums';
 import { GlobalUiState } from '../model/GlobalUiState';
 import { StateCenter, StateListener } from '../service/StateCenter';
 import { ErrorBanner } from './ErrorBanner';
@@ -71,10 +72,12 @@ export struct PageScaffold {
       }
       .width('100%')
       .height('100%')
-      IncomingCallOverlay({
-        callState: this.ui.callState,
-        peer: this.ui.callPeer
-      })
+      if (this.ui.callState === CallState.INCOMING) {
+        IncomingCallOverlay({
+          callState: this.ui.callState,
+          peer: this.ui.callPeer
+        })
+      }
     }
     .width('100%')
     .height('100%')

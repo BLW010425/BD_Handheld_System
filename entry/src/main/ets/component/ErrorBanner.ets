@@ -13,5 +13,6 @@ export struct ErrorBanner {
       }
     }
     .width('100%')
+    .hitTestBehavior(this.message.length > 0 ? HitTestMode.Default : HitTestMode.None)
   }
 }
