@@ -9,120 +9,90 @@ struct MainPage {
   @Builder
   body() {
     Column() {
-      Text('专用手持终端')
-        .fontSize(14)
-        .fontColor(UiTokens.muted)
-        .width('100%')
-        .margin({ bottom: 12 })
-      Grid() {
-        GridItem() {
-          Button('拨号')
-            .width('100%')
-            .height('100%')
-            .fontSize(20)
-            .fontWeight(FontWeight.Medium)
-            .backgroundColor(UiTokens.accent)
-            .fontColor(UiTokens.accentText)
-            .borderRadius(UiTokens.radius)
-            .onClick(() => {
-              router.pushUrl({ url: 'pages/DialPage' });
-            })
-        }
-        GridItem() {
-          Button('联系人')
-            .width('100%')
-            .height('100%')
-            .fontSize(20)
-            .fontWeight(FontWeight.Medium)
-            .backgroundColor(UiTokens.accent)
-            .fontColor(UiTokens.accentText)
-            .borderRadius(UiTokens.radius)
-            .onClick(() => {
-              router.pushUrl({ url: 'pages/ContactPage' });
-            })
-        }
-        GridItem() {
-          Button('短报文')
-            .width('100%')
-            .height('100%')
-            .fontSize(20)
-            .fontWeight(FontWeight.Medium)
-            .backgroundColor(UiTokens.accent)
-            .fontColor(UiTokens.accentText)
-            .borderRadius(UiTokens.radius)
-            .onClick(() => {
-              router.pushUrl({ url: 'pages/MessagePage' });
-            })
-        }
-        GridItem() {
-          Button('设备控制')
-            .width('100%')
-            .height('100%')
-            .fontSize(20)
-            .fontWeight(FontWeight.Medium)
-            .backgroundColor(UiTokens.accent)
-            .fontColor(UiTokens.accentText)
-            .borderRadius(UiTokens.radius)
-            .onClick(() => {
-              router.pushUrl({ url: 'pages/DevicePage' });
-            })
-        }
+      Blank()
+        .layoutWeight(1)
+      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceEvenly }) {
+        this.launcher('拨', '拨号', UiTokens.iconDial, 'pages/DialPage')
+        this.launcher('联', '联系人', UiTokens.iconContact, 'pages/ContactPage')
+        this.launcher('信', '短报文', UiTokens.iconSms, 'pages/MessagePage')
+        this.launcher('设', '设备控制', UiTokens.iconDevice, 'pages/DevicePage')
       }
-      .columnsTemplate('1fr 1fr')
-      .rowsTemplate('1fr 1fr')
-      .columnsGap(12)
-      .rowsGap(12)
       .width('100%')
-      .height(220)
+      .padding({ left: 12, right: 12 })
+      Blank()
+        .layoutWeight(1)
       Row() {
-        Button('设置')
-          .layoutWeight(1)
-          .height(UiTokens.actionHeight)
-          .fontSize(16)
-          .backgroundColor(UiTokens.panelAlt)
-          .fontColor(UiTokens.text)
-          .margin({ right: 6 })
-          .onClick(() => {
-            router.pushUrl({ url: 'pages/SettingsPage' });
-          })
-        Button('关于')
-          .layoutWeight(1)
-          .height(UiTokens.actionHeight)
-          .fontSize(16)
-          .backgroundColor(UiTokens.panelAlt)
-          .fontColor(UiTokens.text)
-          .margin({ left: 6 })
-          .onClick(() => {
-            router.pushUrl({ url: 'pages/AboutPage' });
-          })
-      }
-      .width('100%')
-      .margin({ top: 16 })
-      Button('重试连接')
-        .width('100%')
-        .height(UiTokens.actionHeight)
-        .fontSize(16)
-        .backgroundColor(UiTokens.accent)
-        .fontColor(UiTokens.accentText)
-        .margin({ top: 12 })
+        this.systemEntry('设置', 'pages/SettingsPage')
+        this.systemEntry('关于', 'pages/AboutPage')
+        Column() {
+          Text('重连')
+            .fontSize(13)
+            .fontColor(UiTokens.muted)
+        }
+        .layoutWeight(1)
+        .height(44)
+        .justifyContent(FlexAlign.Center)
         .onClick(() => {
           DeviceService.retryConnect();
         })
-      Text('设备未连接时仍可进入业务页。呼叫、发送和刷新会提示当前不能执行的原因。')
-        .fontSize(13)
-        .fontColor(UiTokens.muted)
-        .width('100%')
-        .margin({ top: 12 })
+      }
+      .width('100%')
+      .padding({ left: 8, right: 8, top: 8, bottom: 10 })
+      .backgroundColor(UiTokens.dock)
     }
     .width('100%')
-    .alignItems(HorizontalAlign.Start)
+    .height('100%')
+    .backgroundColor(UiTokens.desktopTop)
+  }
+
+  @Builder
+  launcher(mark: string, name: string, color: string, url: string) {
+    Column() {
+      Column() {
+        Text(mark)
+          .fontSize(26)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(UiTokens.accentText)
+      }
+      .width(UiTokens.iconSize)
+      .height(UiTokens.iconSize)
+      .borderRadius(UiTokens.iconRadius)
+      .backgroundColor(color)
+      .justifyContent(FlexAlign.Center)
+      Text(name)
+        .fontSize(14)
+        .fontColor(UiTokens.text)
+        .margin({ top: 8 })
+    }
+    .width('42%')
+    .padding({ top: 12, bottom: 12 })
+    .alignItems(HorizontalAlign.Center)
+    .onClick(() => {
+      router.pushUrl({ url: url });
+    })
+  }
+
+  @Builder
+  systemEntry(name: string, url: string) {
+    Column() {
+      Text(name)
+        .fontSize(13)
+        .fontColor(UiTokens.muted)
+    }
+    .layoutWeight(1)
+    .height(44)
+    .justifyContent(FlexAlign.Center)
+    .onClick(() => {
+      router.pushUrl({ url: url });
+    })
   }
 
   build() {
     Stack() {
       PageScaffold({
-        title: '主界面',
-        showBack: false
+        title: '',
+        showBack: false,
+        desktop: true
       }) {
         this.body()
       }

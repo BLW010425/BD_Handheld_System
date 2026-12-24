@@ -1,6 +1,7 @@
 import { CallState, DevicePhase, SatState } from '../model/Enums';
 import { UiTokens } from './UiTokens';
 
+/** 系统状态栏：固定四项，单行紧凑展示。 */
 @Component
 export struct StatusBar {
   @Prop devicePhase: string = DevicePhase.DISCONNECTED;
@@ -10,44 +11,33 @@ export struct StatusBar {
   @Prop deviceOnline: boolean = false;
 
   build() {
-    Column() {
-      Row() {
-        this.cell('设备', this.deviceText(), this.deviceColor())
-        this.cell('卫星', this.satText(), this.satColor())
-      }
-      .width('100%')
-      Row() {
-        this.cell('信号', this.signalText(), UiTokens.text)
-        this.cell('通话', this.callText(), this.callColor())
-      }
-      .width('100%')
-      .margin({ top: 8 })
+    Row() {
+      this.item('设备', this.deviceText(), this.deviceColor())
+      this.item('卫星', this.satText(), this.satColor())
+      this.item('信号', this.signalText(), UiTokens.text)
+      this.item('通话', this.callText(), this.callColor())
     }
     .width('100%')
-    .padding({ left: 12, right: 12, top: 10, bottom: 10 })
-    .backgroundColor(UiTokens.panel)
+    .height(36)
+    .padding({ left: 10, right: 10 })
+    .backgroundColor(UiTokens.statusBar)
   }
 
   @Builder
-  cell(label: string, value: string, valueColor: string) {
-    Column() {
+  item(label: string, value: string, valueColor: string) {
+    Row() {
       Text(label)
-        .fontSize(12)
+        .fontSize(11)
         .fontColor(UiTokens.muted)
-        .width('100%')
       Text(value)
-        .fontSize(16)
-        .fontWeight(FontWeight.Medium)
+        .fontSize(12)
         .fontColor(valueColor)
-        .width('100%')
-        .margin({ top: 2 })
+        .margin({ left: 4 })
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
     }
     .layoutWeight(1)
-    .alignItems(HorizontalAlign.Start)
-    .padding({ left: 8, right: 8, top: 6, bottom: 6 })
-    .backgroundColor(UiTokens.panelAlt)
-    .borderRadius(UiTokens.radius)
-    .margin({ left: 4, right: 4 })
+    .justifyContent(FlexAlign.Center)
   }
 
   private deviceText(): string {

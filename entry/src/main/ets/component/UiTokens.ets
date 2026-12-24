@@ -1,6 +1,10 @@
-/** 手薄专用终端的界面尺寸与颜色。不是普通手机桌面风格。 */
+/** 手薄系统桌面与业务页共用的尺寸、颜色。 */
 export class UiTokens {
   static readonly bg: string = '#1B2430';
+  static readonly desktopTop: string = '#1A2740';
+  static readonly desktopBottom: string = '#10161F';
+  static readonly statusBar: string = '#0C1118';
+  static readonly dock: string = '#CC0C1118';
   static readonly panel: string = '#243140';
   static readonly panelAlt: string = '#2C3B4D';
   static readonly line: string = '#3D4F63';
@@ -13,7 +17,13 @@ export class UiTokens {
   static readonly ok: string = '#3CB371';
   static readonly key: string = '#314456';
   static readonly overlay: string = '#E6121822';
+  static readonly iconDial: string = '#2F8F6B';
+  static readonly iconContact: string = '#3A6FBF';
+  static readonly iconSms: string = '#C47A2C';
+  static readonly iconDevice: string = '#6B5B95';
   static readonly radius: number = 8;
+  static readonly iconSize: number = 64;
+  static readonly iconRadius: number = 16;
   static readonly keyHeight: number = 52;
   static readonly actionHeight: number = 48;
 }
